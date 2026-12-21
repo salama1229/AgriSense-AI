@@ -3,7 +3,26 @@
 }
 <!doctype html><html lang="@(ar?"ar":"en")" dir="@(ar?"rtl":"ltr")">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>@(ar?"مرصد الحقل":"Field monitor") · AgriSense AI</title>
+@{
+    var previewBase = $"{Context.Request.Scheme}://{Context.Request.Host}";
+    var pageTitle = ar ? "AgriSense AI | راقب زرعتك لحظة بلحظة" : "AgriSense AI | Live plant monitoring";
+    var pageDescription = ar ? "تابع حرارة الهواء ورطوبته وقراءات التربة، وراجع السجل والتحليلات من لوحة AgriSense AI." : "Explore live temperature, air humidity and soil readings with history and analysis in AgriSense AI.";
+}
+<title>@pageTitle</title>
+<meta name="description" content="@pageDescription">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AgriSense AI">
+<meta property="og:title" content="@pageTitle">
+<meta property="og:description" content="@pageDescription">
+<meta property="og:url" content="@previewBase@Context.Request.Path">
+<meta property="og:image" content="@previewBase/social-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AgriSense AI plant monitoring">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="@pageTitle">
+<meta name="twitter:description" content="@pageDescription">
+<meta name="twitter:image" content="@previewBase/social-preview.png">
 <script src="/theme.js"></script><link rel="stylesheet" href="/site.css"></head>
 <body><header><nav><a class="brand" href="/"><strong><svg width="38" height="40" viewBox="0 0 40 40" fill="currentColor" aria-hidden="true"><path d="M19 37Q1 33 2 17Q18 19 19 37M21 37Q39 33 38 17Q22 19 21 37M20 24Q7 11 20 1Q33 11 20 24"/></svg>AgriSense AI</strong></a>
 <a href="?lang=@(ar?"en":"ar")">@(ar?"English":"العربية")</a>
