@@ -6,6 +6,17 @@ Monitor a plant with an **ESP32**, a **DHT11** and a resistive soil sensor. Agri
 
 **Live website** [AgriSense AI](https://agrisenseai-001-site1.ftempurl.com/) · **Report** [Project PDF](docs/AgriSense_Project_Report.pdf)
 
+![Circuit connections and data flow](docs/figures/circuit-and-data-flow.png)
+
+## The idea
+
+Watering decisions are easier when the grower can see how the soil changes over time. An ESP32 samples the plant environment and sends each reading to InfluxDB Cloud. The website turns that stream into a dashboard, a searchable history and simple statistics. The soil sensor's ADC value stays visible so it can be calibrated for the actual soil and probe.
+
+```text
+DHT11 + soil probe → ESP32 → InfluxDB Cloud → ASP.NET Core MVC → browser
+                                      server refresh → SignalR notification
+```
+
 ## What the project covers
 
 | Topic | What you can explore |
@@ -18,6 +29,16 @@ Monitor a plant with an **ESP32**, a **DHT11** and a resistive soil sensor. Agri
 
 The website associates devices with accounts. A visitor can explore the homepage and create an account. Real readings appear after a device is paired with that account. A public shared readings view is not currently enabled.
 
+## A visit to the website
+
+1. Open the homepage to see what AgriSense measures.
+2. Register and confirm the emailed one-time code.
+3. Pair the ESP32 using the code shown in Serial Monitor, then add a plant and assign the device.
+4. Open the dashboard for the latest values. The page refreshes when the server finds new readings.
+5. Explore the readings table and analysis chart over one hour, one day or seven days. Export the selected readings as CSV.
+
+The analytics page calculates count, minimum, mean and maximum for available samples. A missing sensor value is shown as unavailable. It is not replaced with an invented number.
+
 ## Technologies
 
 | Layer | Technologies |
@@ -27,6 +48,12 @@ The website associates devices with accounts. A visitor can explore the homepage
 | Website | C#, .NET 10, ASP.NET Core MVC, Razor, SignalR and ASP.NET Core Identity |
 | Local accounts | SQLite |
 | Notifications | Gmail SMTP with App Password, Telegram and optional ntfy |
+
+## Firmware and data
+
+The DHT11 supplies temperature and relative air humidity. The LM393 soil module's analog output goes to the ESP32 ADC1 pin. Firmware timestamps and writes the `environment` measurement with `temperature`, `humidity` and `soil_raw` fields. A device tag identifies the stream. The server uses a read-only InfluxDB token. The board uses a separate write token.
+
+Soil calibration takes one dry and one wet reference. The dashboard can then show a relative percentage. The raw ADC value remains available for debugging and re-calibration. Firmware uses separate warning and recovery thresholds to avoid repeated alerts around one boundary.
 
 ## Run locally
 
@@ -44,6 +71,21 @@ For the ESP32, copy `firmware/AgriSense/secrets.example.h` to `firmware/AgriSens
 
 Firmware · Sensor calibration · InfluxDB integration · MVC website · Account and device pairing · Live updates · Alerts · Future AI
 
+## Current evidence
+
+The team observed readings on the hosted website, and the project report includes a temperature and humidity chart drawn from recorded InfluxDB samples. The report does not claim measured update latency, calibration accuracy or alert delivery rates. Those measurements require a logged trial with the physical board.
+
+![Temperature and humidity from 21 stored samples](docs/figures/recorded-readings.png)
+
+The [21 recorded samples](data/recorded-sample.csv) and their [field definitions](data/README.md) are available for inspection. The chart shows a short observed window, not an AI prediction.
+
+## Challenges and next steps
+
+- **Probe variation** — soil type, salts, placement and corrosion can change a resistive sensor's output. Repeat the dry and wet references when the probe or soil changes.
+- **Missing or stale data** — check the serial output, the last InfluxDB write and the dashboard timestamp before interpreting an unchanged value.
+- **Sharing readings** — account data is currently scoped to the owner. A future public demo needs a deliberately shared device or dataset.
+- **AI decision support** — record watering times and plant context, train a moisture forecast, and compare its predictions with a simple last-value baseline on later days. Recommendations should explain their reason and leave watering under the grower's control.
+
 ## Documentation
 
 - [Project report](docs/AgriSense_Project_Report.pdf)
@@ -51,6 +93,8 @@ Firmware · Sensor calibration · InfluxDB integration · MVC website · Account
 - [Architecture](docs/architecture.md)
 - [Website setup](backend/README.md)
 - [Deployment notes](deployment/README.md)
+- [Recorded data sample](data/README.md)
+- [Classroom demonstration procedure](docs/DEMO.md)
 
 ## Team
 
