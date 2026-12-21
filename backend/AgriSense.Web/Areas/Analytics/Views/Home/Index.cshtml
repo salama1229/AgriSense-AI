@@ -1,0 +1,9 @@
+@{
+    Layout = "/Views/Shared/_Layout.cshtml";
+}
+<h1>@(ViewBag.Arabic ? "التحليلات" : "Analytics")</h1>
+@await Html.PartialAsync("_Period")
+@await Html.PartialAsync("_Plot")
+<div class="scroll"><table><thead><tr>
+@foreach(var title in (ViewBag.Arabic ? new[]{"المقياس","عدد القيم","الأدنى","المتوسط","الأعلى"} : new[]{"Metric","Count","Min","Mean","Max"})){<th>@title</th>}
+</tr></thead><tbody id="stats"></tbody></table></div>

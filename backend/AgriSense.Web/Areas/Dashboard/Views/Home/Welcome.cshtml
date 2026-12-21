@@ -1,0 +1,21 @@
+@{
+    Layout = "/Views/Shared/_Layout.cshtml";
+    bool ar = ViewBag.Arabic;
+    string T(string a, string e) => ar ? a : e;
+}
+<section class="hero welcome-hero">
+  <div>
+    <small>AgriSense AI · IoT</small>
+    <h1>@T("افهم حالة زرعتك أولًا بأول", "Know how your plants are doing")</h1>
+    <p>@T("قراءات حية للحرارة ورطوبة الهواء والتربة، مع سجل وتحليلات وتنبيهات في مكان واحد.", "Live temperature, air humidity and soil readings, with history, analysis and alerts in one place.")</p>
+    <div class="welcome-actions">
+      <a class="action-primary" href="@(User.Identity?.IsAuthenticated==true?"/dashboard":"/account/login")">@T("افتح لوحة القراءات", "Open dashboard")</a>
+      @if(User.Identity?.IsAuthenticated!=true){<a class="action-secondary" href="/account/register">@T("إنشاء حساب", "Create account")</a>}
+    </div>
+  </div>
+</section>
+<section class="welcome-grid" aria-label="@T("مميزات المشروع", "Project features")">
+  <article><span>01</span><h2>@T("قراءات حية", "Live readings")</h2><p>@T("تابع بيانات الحساسات وقت وصولها.", "Follow measurements as they arrive.")</p></article>
+  <article><span>02</span><h2>@T("سجل وتحليل", "History and analysis")</h2><p>@T("راجع تغير الحرارة والرطوبة مع الوقت.", "Explore temperature and moisture trends.")</p></article>
+  <article><span>03</span><h2>@T("تنبيهات", "Alerts")</h2><p>@T("اعرف متى تحتاج التربة إلى ري.", "Know when the soil needs water.")</p></article>
+</section>

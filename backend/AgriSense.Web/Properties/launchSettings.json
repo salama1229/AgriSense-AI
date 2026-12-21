@@ -1,0 +1,9 @@
+{
+  "profiles": {
+    "https": {
+      "commandName": "Project",
+      "launchBrowser": true,
+      "applicationUrl": "https://localhost:7217;http://127.0.0.1:5167"
+    }
+  }
+}

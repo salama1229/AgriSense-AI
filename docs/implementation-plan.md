@@ -1,0 +1,8 @@
+# Implementation plan
+1. Verify hardware and compile firmware against installed library versions. Test each service separately; inspect Telegram response body and actual delivery. Verify ntfy HTTPS certificate behavior. SMTP setInsecure and Telegram HTTP are demo-only; upgrade transport security. Add timeouts, reconnection, rate limits and configurable notification cadence after baseline works.
+2. Collect real timestamped data; record sensor calibration, missing readings and sampling intervals. Preserve raw values. Do not train on invented data.
+3. Build ASP.NET Core MVC dashboard with Chart.js, InfluxDB read-only server access, latest/history API, SignalR polling broadcasts, stale status, CSV export, authentication and settings. Keep backend/dashboard in one deployable MVC app unless separation justified.
+4. Python FastAPI: anomaly detection with Isolation Forest compared with simple rules; forecasting with lag features and Random Forest compared with persistence baseline. Chronological train/validation/test split; no leakage. Report MAE/RMSE and limitations. If insufficient data, show unavailable rather than fake predictions.
+5. Optional LangGraph assistant: read-only tools, cite timestamps, distinguish measurements from forecasts, no fabricated advice. Use configurable LLM provider.
+6. Dockerize web and AI services, add health checks, tests, GitHub Actions, environment secrets, HTTPS deployment. Choose hosting after checking cost and availability; do not deploy paid resources without approval.
+7. Demo with real ESP32, InfluxDB, Gmail, Telegram and ntfy; public dashboard URL only after authentication and deployment verification.

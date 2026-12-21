@@ -1,0 +1,24 @@
+@model List<AgriSense.Services.Plant>
+@{
+ Layout="/Views/Shared/_Layout.cshtml";
+ string T(string a,string e)=>ViewBag.Arabic?a:e;
+ var devices=(List<AgriSense.Services.Device>)ViewBag.Devices;
+}
+<h1>@T("نباتاتي","My plants")</h1>
+<a href="/devices">@T("ربط جهاز","Pair a device")</a>
+@if(Context.Request.Query.ContainsKey("busy")){<p>@T("الجهاز مرتبط بنبتة أخرى.","Already linked to a plant.")</p>}
+@if(Context.Request.Query.ContainsKey("paired")){<p>@T("تم الربط. اختر الجهاز لنبتتك.","Paired. Choose the device for your plant.")</p>}
+@foreach(var p in Model.Prepend(null)){
+<article><h2>@(p?.Name??T("نبتة جديدة","New plant"))</h2>
+<form method="post" action="/plants/save">@Html.AntiForgeryToken()
+<input type="hidden" name="id" value="@p?.Id">
+<label>@T("الاسم","Name") <input required name="name" maxlength="60" value="@p?.Name"></label>
+<label>@T("النوع (اختياري)","Species (optional)") <input name="species" maxlength="60" value="@p?.Species"></label>
+<select name="device" aria-label="Device"><option value="">@T("بدون جهاز","No device")</option>
+@foreach(var d in devices.Where(d=>!Model.Any(other=>other.DeviceId==d.Id&&other!=p))){
+<option value="@d.Id" selected="@(p?.DeviceId==d.Id)">@d.Name</option>}
+</select><button>@T("حفظ","Save")</button></form>
+@if(p?.DeviceId!=null&&devices.Any(d=>d.Id==p.DeviceId)){
+<form method="post" action="/devices/select">@Html.AntiForgeryToken()
+<input type="hidden" name="id" value="@p.DeviceId"><button>@T("القياسات","Readings")</button></form>}
+</article>}

@@ -1,0 +1,22 @@
+@model IReadOnlyList<AgriSense.Services.Sensor>
+@{
+    Layout = "/Views/Shared/_Layout.cshtml";
+    bool ar = ViewBag.Arabic;
+    string T(string a,string e) => ar ? a : e;
+}
+<section class="hero">
+<div><small><span id="station"></span></small>
+<h1>@T("مرصد الحقل","Field monitor")</h1>
+<p id="stamp"></p></div>
+</section>
+<h2>@T("آخر القياسات","Latest measurements")</h2>
+<section class="sensors">
+@foreach(var s in Model){
+<article><small>@s.Source</small><h3>@T(s.Arabic,s.English)</h3>
+<div dir="ltr"><b>—</b> <small>@s.Unit</small></div>
+</article>
+}
+</section>
+<p id="calibration"></p>
+@await Html.PartialAsync("_Period")
+@await Html.PartialAsync("_Plot")

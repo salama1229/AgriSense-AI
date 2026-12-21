@@ -1,0 +1,47 @@
+@model string
+@{
+ Layout="/Views/Shared/_Layout.cshtml";
+ string T(string a,string e)=>ViewBag.Arabic?a:e;
+ bool login=Model=="login", confirm=Model=="confirm-email", reset=Model=="reset-password", change=Model=="new";
+ var title=Model switch {
+ "login"=>T("تسجيل الدخول","Sign in"),"register"=>T("إنشاء حساب","Create account"),
+ "confirm-email"=>T("تأكيد البريد","Confirm email"),"forgot-password"=>T("نسيت كلمة المرور؟","Forgot password?"),
+ "reset-password"=>T("تأكيد الرمز","Verify code"),_=>T("كلمة مرور جديدة","New password")};
+ var next=Uri.EscapeDataString((string)ViewBag.ReturnUrl);
+}
+<article class="login">
+<h1>@title</h1>
+@if(ViewBag.Error!=null){<p role="alert">@ViewBag.Error</p>}
+@if(login && TempData["changed"]!=null){<p role="status">@T("تم تغيير كلمة المرور.","Password changed.")</p>}
+<form method="post" action="/account/@(change?"reset-password/new":Model)">
+@Html.AntiForgeryToken()
+<input type="hidden" name="returnUrl" value="@ViewBag.ReturnUrl">
+@if(change){
+<input type="hidden" name="token" value="@ViewBag.Token">
+<input type="hidden" name="email" value="@ViewBag.Email">
+}else if(confirm||reset){
+<p>@T("أدخل الرمز المرسل إلى","Enter the code sent to") <bdi>@ViewBag.Email</bdi></p>
+<label>@T("رمز التأكيد","Verification code")<input name="code" autocomplete="one-time-code" dir="ltr" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required></label>
+}else{
+<label>@T("البريد الإلكتروني","Email")<input name="email" value="@ViewBag.Email" type="email" maxlength="200" autocomplete="email" dir="ltr" required></label>
+}
+@if(login||confirm||change){
+<label>@T("كلمة المرور","Password")<input type="password" name="password" autocomplete="@(login?"current-password":"new-password")" minlength="@(login?1:12)" maxlength="128" required></label>
+@if(login){<a href="/account/forgot-password">@T("نسيت كلمة المرور؟","Forgot password?")</a>}
+else{
+<p>@T("12 حرفًا على الأقل، بينها حرف كبير وصغير ورقم ورمز.","Use at least 12 characters with uppercase, lowercase, a number and a symbol.")</p>
+<label>@T("تأكيد كلمة المرور","Confirm password")<input type="password" name="confirmPassword" autocomplete="new-password" required maxlength="128"></label>
+}}
+<button>@(login?title:Model=="register"?title:Model=="forgot-password"?T("إرسال الرمز","Send code"):change?T("حفظ كلمة المرور","Save password"):T("تأكيد","Confirm"))</button>
+</form>
+@if(confirm||reset){
+<form method="post" action="/account/@(confirm?"resend-confirmation":"resend-reset")">
+@Html.AntiForgeryToken()
+<input type="hidden" name="returnUrl" value="@ViewBag.ReturnUrl">
+<button data-until="@ViewBag.Until">@T("إعادة إرسال الرمز","Resend code")</button>
+</form>
+}
+@if(login){<p>@T("معندكش حساب؟","New here?") <a href="/account/register?returnUrl=@next">@T("إنشاء حساب","Create account")</a></p>}
+else{<a href="/account/login?returnUrl=@next">@T("تسجيل الدخول","Sign in")</a>}
+</article>
+<script src="/auth.js"></script>

@@ -1,0 +1,6 @@
+@{
+    var lang = Context.Request.Query["lang"].ToString();
+    if (lang is "ar" or "en")
+        Context.Response.Cookies.Append("language", lang, new CookieOptions { HttpOnly=true, SameSite=SameSiteMode.Lax, Secure=Context.Request.IsHttps, MaxAge=TimeSpan.FromDays(365) });
+    ViewBag.Arabic = (lang is "en" or "ar" ? lang : Context.Request.Cookies["language"]) != "en";
+}

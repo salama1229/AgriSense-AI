@@ -1,0 +1,12 @@
+#pragma once
+#define WIFI_SSID "YOUR_WIFI"
+#define WIFI_PASSWORD "YOUR_WIFI_PASSWORD"
+#define sender_email "YOUR_SENDER_EMAIL"
+#define sender_password "YOUR_NEW_APP_PASSWORD"
+#define Recipient_email "YOUR_RECEIVER_EMAIL"
+#define TELEGRAM_USER "@YOUR_USERNAME"
+#define NTFY_TOPIC "YOUR_UNIQUE_TOPIC"
+#define INFLUXDB_URL "https://us-east-1-1.aws.cloud2.influxdata.com"
+#define INFLUXDB_ORG "YOUR_ORG_ID"
+#define INFLUXDB_BUCKET "AI"
+#define INFLUXDB_TOKEN "YOUR_WRITE_TOKEN"

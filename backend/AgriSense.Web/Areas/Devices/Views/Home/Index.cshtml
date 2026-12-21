@@ -1,0 +1,30 @@
+@model List<AgriSense.Services.Device>
+@{
+ Layout="/Views/Shared/_Layout.cshtml";
+ string T(string a,string e)=>ViewBag.Arabic?a:e;
+}
+@{var owned=(HashSet<string>)ViewBag.Owned;}
+<h1>@T("الأجهزة","Devices")</h1>
+<article><h2>@T("ربط جهاز","Pair device")</h2>
+<p>@T("اكتب PAIR في Serial Monitor بسرعة 115200 ثم الصق الرمز خلال 10 دقائق.","Type PAIR in Serial Monitor at 115200 baud. Paste the code within 10 minutes.")</p>
+@if(Context.Request.Query.ContainsKey("failed")){<p role="alert">@T("تعذّر الربط. تأكد أن الجهاز غير مرتبط واطلب رمزًا جديدًا.","Check the device is unclaimed and request a fresh code.")</p>}
+<form action="/devices/pair" method="post">@Html.AntiForgeryToken()
+<label>@T("اسم الجهاز","Device name") <input name="name" required maxlength="60"></label>
+<label>@T("رمز الربط","Pairing code") <input name="code" dir="ltr" required autocomplete="off" maxlength="32"></label>
+<button>@T("ربط","Pair")</button></form></article>
+<p>@T("استخدم قراءتين خام مستقرّتين لنفس التربة في حالتي الجفاف والبلل. النسبة نسبية وتُحسب بأحدث معايرة.","Record stable dry and wet ADC values in the same soil. Relative percentages use the current calibration.")</p>
+@if(!Model.Any()){<p>@T("لا توجد أجهزة مخصصة لك.","No assigned devices.")</p>}
+@foreach(var d in Model){
+<article><h2>@d.Name</h2><small>@d.Id</small>
+@if(d.Enabled){
+<form method="post" action="/devices/select">@Html.AntiForgeryToken()<input type="hidden" name="id" value="@d.Id"><button>@T("عرض القراءات","View readings")</button></form>
+@if(owned.Contains(d.Id)){
+<form method="post" action="/devices/calibrate">
+@Html.AntiForgeryToken()<input type="hidden" name="id" value="@d.Id"><input type="hidden" name="version" value="@d.Version">
+<label>@T("جاف","Dry") <input name="dry" type="number" min="0" max="4095" value="@d.Dry" required></label>
+<label>@T("مبلل","Wet") <input name="wet" type="number" min="0" max="4095" value="@d.Wet" required></label>
+<button>@T("حفظ المعايرة","Save calibration")</button>
+@if(d.Dry.HasValue){<button name="reset" value="true" formnovalidate>@T("إلغاء المعايرة","Clear calibration")</button>}
+</form>}
+}
+</article>}

@@ -1,0 +1,7 @@
+@{
+    Layout = "/Views/Shared/_Layout.cshtml";
+}
+<h1>@(ViewBag.Arabic ? "سجل القراءات" : "Readings")</h1>
+@await Html.PartialAsync("_Period")
+<div class="scroll"><table><thead><tr><th>UTC</th><th>°C</th><th>RH %</th><th>ADC</th></tr></thead><tbody id="rows"></tbody></table></div>
+<div class="pages"><button id="prev">@(ViewBag.Arabic?"السابق":"Previous")</button> <output id="page"></output> <button id="next">@(ViewBag.Arabic?"التالي":"Next")</button></div>

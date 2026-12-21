@@ -1,0 +1,19 @@
+@{
+    bool ar = ViewBag.Arabic;
+}
+<!doctype html><html lang="@(ar?"ar":"en")" dir="@(ar?"rtl":"ltr")">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>@(ar?"مرصد الحقل":"Field monitor") · AgriSense AI</title>
+<script src="/theme.js"></script><link rel="stylesheet" href="/site.css"></head>
+<body><header><nav><a class="brand" href="/"><strong><svg width="38" height="40" viewBox="0 0 40 40" fill="currentColor" aria-hidden="true"><path d="M19 37Q1 33 2 17Q18 19 19 37M21 37Q39 33 38 17Q22 19 21 37M20 24Q7 11 20 1Q33 11 20 24"/></svg>AgriSense AI</strong></a>
+<a href="?lang=@(ar?"en":"ar")">@(ar?"English":"العربية")</a>
+<button id="theme" aria-label="@(ar?"تبديل المظهر":"Toggle theme")"><span>☾</span><i>☀</i></button></nav></header>
+<main>@if(User.Identity?.IsAuthenticated==true){<div class="tabs">
+@foreach(var item in new[]{("/dashboard","لوحتي","Dashboard"),("/readings","القراءات","Readings"),("/analytics","التحليلات","Analytics"),("/plants","نباتاتي","My plants"),("/devices","الأجهزة","Devices")}){
+<a href="@item.Item1" aria-current="@(Context.Request.Path.Value==item.Item1?"page":"false")">@(ar?item.Item2:item.Item3)</a>
+}
+<form action="/account/logout" method="post">@Html.AntiForgeryToken()<button>@User.Identity.Name · @(ar?"خروج":"Sign out")</button></form></div>
+<div class="bar" role="status"><span id="status">…</span><small id="live"></small></div>
+}
+@RenderBody()</main>
+@if(User.Identity?.IsAuthenticated==true){<script src="/signalr.js"></script><script src="/monitor.js"></script>}</body></html>

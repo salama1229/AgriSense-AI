@@ -1,0 +1,2 @@
+# Architecture
+Firmware sends measurement environment, tag device=esp32-garden, fields temperature, humidity, soil_raw to InfluxDB Cloud v2. Server uses separate read-only token and queries by device/time. MVC dashboard shows latest, history, stale/offline status and AI insights. SignalR pushes polled updates. FastAPI consumes historical readings via authenticated internal API or backend-provided features. Optional LangGraph tools: current readings, history, anomalies, forecast. No actuator in current scope. No credentials in client code.
